@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #fafafa;
+  color: #1a1a1a;
+}
+
+/* ---- WhatsApp floating button: gentle wiggle + pulse ring ---- */
+@keyframes fh-wiggle {
+  0%, 88%, 100% { transform: rotate(0deg); }
+  90% { transform: rotate(-8deg); }
+  92% { transform: rotate(7deg); }
+  94% { transform: rotate(-5deg); }
+  96% { transform: rotate(4deg); }
+  98% { transform: rotate(-2deg); }
+}
+@keyframes fh-pulse-ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  70% { transform: scale(1.9); opacity: 0; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+.animate-fh-wiggle {
+  animation: fh-wiggle 3.2s ease-in-out infinite;
+}
+.animate-fh-pulse-ring {
+  animation: fh-pulse-ring 2.4s ease-out infinite;
+}
+
+/* ---- Groom University marquee ---- */
+@keyframes fh-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-fh-marquee {
+  animation: fh-marquee 22s linear infinite;
+}
+
+/* ---- Hero headline entrance ---- */
+@keyframes fh-rise {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fh-rise {
+  animation: fh-rise 0.9s ease-out both;
+}
+.animate-fh-rise-delay {
+  animation: fh-rise 0.9s ease-out 0.25s both;
+}
+.animate-fh-rise-delay-2 {
+  animation: fh-rise 0.9s ease-out 0.5s both;
+}
+
+/* ---- Modal pop-in ---- */
+@keyframes fh-pop {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-fh-pop {
+  animation: fh-pop 0.28s ease-out both;
+}
+@keyframes fh-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fh-fade-in {
+  animation: fh-fade-in 0.25s ease-out both;
+}
+
+/* ---- Scroll reveal ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---- Outlined marquee text ---- */
+.text-outline {
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.55);
+  color: transparent;
+}
+
+/* ---- No-scrollbar utility for rails ---- */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fh-wiggle,
+  .animate-fh-pulse-ring,
+  .animate-fh-marquee,
+  .animate-fh-rise,
+  .animate-fh-rise-delay,
+  .animate-fh-rise-delay-2 {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
